@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4-CATALOGO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+    }
+    header { text-align: center; padding: 20px 0 20px; }
+    header h1 { font-size: 1.8rem; color: #38bdf8; }
+    header p { color: #94a3b8; margin-top: 8px; }
+
+    /* Buscador */
+    .buscador {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+    .buscador input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .buscador input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .buscador input::placeholder { color: #64748b; }
+    .buscador .icono {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    /* Filtros */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filtros button {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .filtros button:hover { border-color: #38bdf8; color: #38bdf8; }
+    .filtros button.activo {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Catálogo */
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+    .juego {
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #334155;
+      transition: transform 0.15s, border-color 0.15s;
+      position: relative;
+    }
+    .juego:hover { transform: translateY(-4px); border-color: #38bdf8; }
+
+    /* Badge de oferta */
+    .badge-oferta {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+      letter-spacing: 0.3px;
+    }
+
+    .juego img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #0f172a;
+      display: block;
+    }
+    .juego .contenido {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .juego .tipo {
+      font-size: 0.7rem;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    .juego h3 { font-size: 1rem; color: #f1f5f9; line-height: 1.3; }
+
+    .precios {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .precio-actual {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #4ade80;
+    }
+    .precio-antes {
+      font-size: 0.9rem;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .juego button {
+      margin-top: auto;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .juego button:hover { background: #0ea5e9; }
+
+    /* Carrito */
+    .carrito {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #334155;
+    }
+    .carrito h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .carrito h2 span { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
+    #cart-items { list-style: none; margin-bottom: 16px; }
+    #cart-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 0.9rem;
+    }
+    #cart-items li:last-child { border-bottom: none; }
+    .item-info { flex: 1; }
+    .item-info small { color: #94a3b8; }
+    .item-acciones { display: flex; align-items: center; gap: 6px; }
+    .item-acciones button {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .item-acciones button:hover { background: #475569; }
+    .item-precio { color: #4ade80; font-weight: 700; min-width: 70px; text-align: right; }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 12px 0;
+      border-top: 2px solid #334155;
+      margin-bottom: 16px;
+    }
+    .total span:last-child { color: #4ade80; }
+
+    .notas { margin-bottom: 16px; }
+    .notas label {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .notas textarea {
+      width: 100%;
+      min-height: 80px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .notas textarea:focus { outline: none; border-color: #38bdf8; }
+
+    #checkout-btn {
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #checkout-btn:hover { background: #1ebe5d; }
+    #checkout-btn:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .vacio { color: #64748b; text-align: center; padding: 20px 0; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎮 PS4-CATALOGO</h1>
+    <p>Juegos digitales y físicos para PlayStation 4</p>
+  </header>
+
+  <!-- Buscador -->
+  <div class="buscador">
+    <span class="icono">🔍</span>
+    <input type="text" id="buscador" placeholder="Buscar juego por nombre...">
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros" id="filtros">
+    <button data-filtro="Todos" class="activo">Todos</button>
+    <button data-filtro="Físico">Físico</button>
+    <button data-filtro="Digital">Digital</button>
+  </div>
+
+  <!-- Catálogo -->
+  <section class="catalogo" id="catalogo"></section>
+
+  <!-- Carrito -->
+  <section class="carrito">
+    <h2>🛒 Tu carrito <span id="contador"></span></h2>
+    <ul id="cart-items"></ul>
+    <div class="total">
+      <span>Total (simulado)</span>
+      <span id="total">$0.00</span>
+    </div>
+
+    <div class="notas">
+      <label for="notas">📝 Notas del pedido (dirección de envío, método de pago, etc.)</label>
+      <textarea id="notas" placeholder="Ej: Envío a La Habana, pago por transferencia..."></textarea>
+    </div>
+
+    <button id="checkout-btn" disabled>Enviar pedido por WhatsApp</button>
+  </section>
+
+  <script>
+    /* ============================================================
+       1. CONFIGURACIÓN
+       ============================================================ */
+    const MI_WHATSAPP = "5352956941"; // ⚠️ CAMBIA por tu número real
+
+    // Catálogo. "precioAntes" es opcional: si existe, se muestra tachado
+    // y aparece el badge de oferta con el % de descuento.
+    const JUEGOS = [
+      {
+        id: 1,
+        nombre: "God of War Ragnarök",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png"
+      },
+      {
+        id: 2,
+        nombre: "Bloodborne",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/cdn/UP9000/CUSA00900_00/L0x5xLOnk7CxWY1vQ1WLpFq6u0Xv7Qp1.png"
+      },
+      {
+        id: 3,
+        nombre: "The Last of Us Part II",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/vulcan/ap/rnd/202010/0222/9hB7a2oW2k8x8y5y2u9v8t7s6r5q4p3o.jpg"
+      },
+      {
+        id: 4,
+        nombre: "Spider-Man: Miles Morales",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/vulcan/ap/rnd/202008/1421/3n5d5m8b8v8c8x8z8l8k8j8h7g6f5d4s.jpg"
+      },
+      {
+        id: 5,
+        nombre: "Ghost of Tsushima",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/vulcan/ap/rnd/202005/1519/2m8n8b8v8c8x8z8l8k8j8h7g6f5d4s3a.jpg"
+      },
+      {
+        id: 6,
+        nombre: "Horizon Zero Dawn",
+        precio: 500 cup,
+        tipo: "Digital",
+        imagen: "https://image.api.playstation.com/cdn/UP9000/CUSA07320_00/L0x5xLOnk7CxWY1vQ1WLpFq6u0Xv7Qp1.png"
+      },
+    ];
+
+    const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="300" height="400">
+        <rect width="300" height="400" fill="#0f172a"/>
+        <text x="150" y="200" fill="#38bdf8" font-size="48" text-anchor="middle" font-family="sans-serif">🎮</text>
+      </svg>
+    `);
+
+    /* ============================================================
+       2. RENDER DEL CATÁLOGO (buscador + filtro + ofertas)
+       ============================================================ */
+    const catalogoEl = document.getElementById("catalogo");
+    const filtrosEl = document.getElementById("filtros");
+    const buscadorEl = document.getElementById("buscador");
+    let filtroActual = "Todos";
+    let busquedaActual = "";
+
+    // Calcula % de descuento redondeado
+    function calcularDescuento(antes, ahora) {
+      return Math.round(((antes - ahora) / antes) * 100);
+    }
+
+    function renderCatalogo() {
+      catalogoEl.innerHTML = "";
+
+      const lista = JUEGOS.filter(j => {
+        const coincideFiltro = filtroActual === "Todos" || j.tipo === filtroActual;
+        const coincideBusqueda = j.nombre.toLowerCase()
+          .includes(busquedaActual.toLowerCase().trim());
+        return coincideFiltro && coincideBusqueda;
+      });
+
+      if (lista.length === 0) {
+        catalogoEl.innerHTML = '<p class="vacio">No se encontraron juegos.</p>';
+        return;
+      }
+
+      lista.forEach(juego => {
+        const enOferta = juego.precioAntes && juego.precioAntes > juego.precio;
+        const descuento = enOferta ? calcularDescuento(juego.precioAntes, juego.precio) : 0;
+
+        const card = document.createElement("div");
+        card.className = "juego";
+        card.innerHTML = `
+          ${enOferta ? `<span class="badge-oferta">🔥 -${descuento}%</span>` : ""}
+          <img src="${juego.imagen}" alt="${juego.nombre}"
+               onerror="this.onerror=null;this.src='${PLACEHOLDER}'">
+          <div class="contenido">
+            <span class="tipo">${juego.tipo}</span>
+            <h3>${juego.nombre}</h3>
+            <div class="precios">
+              <span class="precio-actual">$${juego.precio.toFixed(2)}</span>
+              ${enOferta ? `<span class="precio-antes">$${juego.precioAntes.toFixed(2)}</span>` : ""}
+            </div>
+            <button data-id="${juego.id}">+ Añadir al carrito</button>
+          </div>
+        `;
+        catalogoEl.appendChild(card);
+      });
+    }
+
+    /* ============================================================
+       3. LÓGICA DEL CARRITO
+       ============================================================ */
+    const STORAGE_KEY = "ps4-cart";
+    const NOTAS_KEY = "ps4-notas";
+    const cartItemsEl = document.getElementById("cart-items");
+    const totalEl = document.getElementById("total");
+    const contadorEl = document.getElementById("contador");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const notasEl = document.getElementById("notas");
+
+    function leerCarrito() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+    function guardarCarrito(carrito) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito));
+    }
+
+    function agregarAlCarrito(id) {
+      const juego = JUEGOS.find(j => j.id === id);
+      if (!juego) return;
+      const carrito = leerCarrito();
+      const existente = carrito.find(i => i.id === id);
+      if (existente) existente.cantidad += 1;
+      else carrito.push({ ...juego, cantidad: 1 });
+      guardarCarrito(carrito);
+      renderCarrito();
+    }
+
+    function cambiarCantidad(id, delta) {
+      const carrito = leerCarrito();
+      const item = carrito.find(i => i.id === id);
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) carrito.splice(carrito.indexOf(item), 1);
+      guardarCarrito(carrito);
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      const carrito = leerCarrito();
+      cartItemsEl.innerHTML = "";
+
+      if (carrito.length === 0) {
+        cartItemsEl.innerHTML = '<li class="vacio">Tu carrito está vacío 😢</li>';
+        totalEl.textContent = "$0.00";
+        contadorEl.textContent = "";
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      let total = 0, unidades = 0;
+      carrito.forEach(item => {
+        total += item.precio * item.cantidad;
+        unidades += item.cantidad;
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div class="item-info">
+            ${item.nombre}<br>
+            <small>${item.tipo} · $${item.precio.toFixed(2)} c/u</small>
+          </div>
+          <div class="item-acciones">
+            <button data-id="${item.id}" data-delta="-1">−</button>
+            <span>${item.cantidad}</span>
+            <button data-id="${item.id}" data-delta="1">+</button>
+          </div>
+          <div class="item-precio">$${(item.precio * item.cantidad).toFixed(2)}</div>
+        `;
+        cartItemsEl.appendChild(li);
+      });
+
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      contadorEl.textContent = `${unidades} artículo${unidades > 1 ? "s" : ""}`;
+      checkoutBtn.disabled = false;
+    }
+
+    /* ============================================================
+       4. CHECKOUT → WHATSAPP
+       ============================================================ */
+    function enviarPedidoWhatsApp() {
+      const carrito = leerCarrito();
+      if (carrito.length === 0) return;
+
+      let total = 0;
+      let mensaje = "🛒 *NUEVO PEDIDO - PS4-CATALOGO*\n\n";
+
+      carrito.forEach((item, i) => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        mensaje += `${i + 1}. ${item.nombre} (${item.tipo})\n`;
+        mensaje += `   ${item.cantidad} x $${item.precio.toFixed(2)} = $${subtotal.toFixed(2)}\n\n`;
+      });
+
+      mensaje += `━━━━━━━━━━━━━━━━━━\n`;
+      mensaje += `*TOTAL SIMULADO: $${total.toFixed(2)}*\n\n`;
+
+      const notas = notasEl.value.trim();
+      if (notas) mensaje += `📝 *Notas:*\n${notas}\n\n`;
+
+      mensaje += `Hola, me interesa tramitar este pedido. ¿Me confirman disponibilidad y forma de pago? 🙏`;
+
+      const url = `https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(NOTAS_KEY);
+      notasEl.value = "";
+      renderCarrito();
+    }
+
+    /* ============================================================
+       5. EVENTOS
+       ============================================================ */
+    catalogoEl.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-id]");
+      if (btn) agregarAlCarrito(Number(btn.dataset.id));
+    });
+
+    cartItemsEl.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-id]");
+      if (btn) cambiarCantidad(Number(btn.dataset.id), Number(btn.dataset.delta));
+    });
+
+    filtrosEl.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-filtro]");
+      if (!btn) return;
+      filtroActual = btn.dataset.filtro;
+      filtrosEl.querySelectorAll("button").forEach(b => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      renderCatalogo();
+    });
+
+    buscadorEl.addEventListener("input", e => {
+      busquedaActual = e.target.value;
+      renderCatalogo();
+    });
+
+    notasEl.addEventListener("input", () => {
+      localStorage.setItem(NOTAS_KEY, notasEl.value);
+    });
+
+    checkoutBtn.addEventListener("click", enviarPedidoWhatsApp);
+
+    /* ============================================================
+       6. INICIALIZAR
+       ============================================================ */
+    notasEl.value = localStorage.getItem(NOTAS_KEY) || "";
+    renderCatalogo();
+    renderCarrito();
+  </script>
+
+</body>
+</html>
