@@ -1,0 +1,15 @@
+
+:root{color-scheme:dark;--bg:#0a1020;--panel:#17233b;--line:#2c3c5e;--cyan:#35c9eb;--text:#f4f7ff;--muted:#aebbd2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;padding-bottom:82px}
+.hero{text-align:center;padding:20px 12px;background:linear-gradient(135deg,#111b36,#26365b);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(23px,5vw,34px);margin:0;font-weight:900;letter-spacing:1px}.hero h1 span{color:var(--cyan)}.hero p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.toolbar{position:sticky;top:0;z-index:4;background:#101a30;padding:10px;display:flex;align-items:center;gap:10px}
+.toolbar input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:#080e1c;color:white;font-size:15px}.toolbar span{font-size:11px;color:var(--muted);white-space:nowrap}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#202e49;display:block}
+.no-cover{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:linear-gradient(145deg,#14284a,#344c72);font-weight:800;font-size:13px}
+.card-body{padding:8px;display:flex;flex-direction:column;flex:1}.game-name{font-size:12px;line-height:1.3;min-height:34px}.size{font-size:11px;color:#9fe4f4;margin:6px 0 8px}.add{margin-top:auto;border:0;border-radius:8px;padding:9px 5px;background:var(--cyan);color:#071522;font-weight:800;font-size:12px}.add.active{background:#31506a;color:#d7f6ff}
+.sticky{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#111b31;border-top:1px solid var(--line);padding:9px;display:flex;gap:7px;align-items:center}.sticky span{font-size:11px;flex:1;color:#dbe8ff}.sticky button,.secondary{border:0;border-radius:8px;padding:10px 11px;font-weight:800;font-size:11px}.secondary{background:#2a3b5e;color:white}.whatsapp{background:#20d37b;color:#062216}
+.cart-panel{display:none;margin:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.cart-panel.open{display:block}.cart-head{display:flex;align-items:center;justify-content:space-between}.cart-head h2{font-size:18px;margin:0 0 8px}.quiet,.remove{background:none;border:0;color:#ffb3b3}.cart-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}.storage-summary{margin:10px 0;color:#bdefff;font-size:13px;line-height:1.5}
+@media(min-width:700px){.catalog{max-width:1000px;margin:auto;gap:14px;padding:16px}.cover,.no-cover{aspect-ratio:3/4}.game-name{font-size:14px}.add{font-size:13px}.sticky{justify-content:center}.sticky span{max-width:250px}}

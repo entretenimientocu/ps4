@@ -1,0 +1,24 @@
+PS4 GAME STORE — VERSION CON ARCHIVOS SEPARADOS
+
+Contenido:
+- index.html: estructura
+- styles.css: diseño adaptable en 2 columnas
+- data.js: catálogo de 188 títulos y metadatos
+- app.js: búsqueda, carrito, cálculo de almacenamiento y WhatsApp
+
+Uso:
+1. Extrae el ZIP.
+2. Mantén los cuatro archivos juntos en la misma carpeta.
+3. Abre index.html con Chrome o Samsung Internet.
+
+Portadas:
+Se integraron 37 portadas originales mediante miniaturas públicas de Google Drive.
+Si una portada no carga, esa imagen aún no está vinculada o Drive no la entrega públicamente; la tarjeta mostrará el título en su lugar.
+
+Tamaños:
+Se incorporaron 36 tamaños confirmados a partir del texto de los archivos JPG de Drive. Los juegos sin tamaño legible se marcan como "Tamaño por confirmar".
+El total del carrito suma únicamente los tamaños conocidos y advierte cuántos faltan, para no presentar una cifra falsa.
+
+WhatsApp:
+El mensaje se organiza con numeración, nombre de cada juego, tamaño individual, cantidad y espacio total conocido.
+Número receptor: +53 52956941.
